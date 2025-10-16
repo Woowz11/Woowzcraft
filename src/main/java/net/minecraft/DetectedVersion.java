@@ -51,7 +51,7 @@ public class DetectedVersion implements WorldVersion {
 
     public static WorldVersion tryDetectVersion() {
         try {
-            DetectedVersion detectedversion;
+            /*DetectedVersion detectedversion;
             try (InputStream inputstream = DetectedVersion.class.getResourceAsStream("/version.json")) {
                 if (inputstream == null) {
                     LOGGER.warn("Missing version information!");
@@ -63,8 +63,9 @@ public class DetectedVersion implements WorldVersion {
                 }
             }
 
-            return detectedversion;
-        } catch (JsonParseException | IOException ioexception) {
+            return detectedversion;*/
+            return BUILT_IN;
+        } catch (Exception ioexception) {
             throw new IllegalStateException("Game version information is corrupt", ioexception);
         }
     }
