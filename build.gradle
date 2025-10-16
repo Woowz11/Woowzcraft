@@ -90,9 +90,6 @@ tasks.register('runclient', JavaExec) {
     workingDir runFolder
     args '--gameDir', '.'
     args '--version', minecraft_version
-    args '--assetsDir', runFolder.relativePath(assetsFolder)
-    args '--assetIndex', versionJson.assetIndex.id
-    args '--accessToken', '0'
     main 'net.minecraft.client.main.Main'
 }
 

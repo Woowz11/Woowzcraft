@@ -73,7 +73,6 @@ public class Main {
         OptionSpec<String> optionspec5 = optionparser.accepts("quickPlayMultiplayer").withRequiredArg();
         OptionSpec<String> optionspec6 = optionparser.accepts("quickPlayRealms").withRequiredArg();
         OptionSpec<File> optionspec7 = optionparser.accepts("gameDir").withRequiredArg().ofType(File.class).defaultsTo(new File("."));
-        OptionSpec<File> optionspec8 = optionparser.accepts("assetsDir").withRequiredArg().ofType(File.class);
         OptionSpec<File> optionspec9 = optionparser.accepts("resourcePackDir").withRequiredArg().ofType(File.class);
         OptionSpec<String> optionspec10 = optionparser.accepts("proxyHost").withRequiredArg();
         OptionSpec<Integer> optionspec11 = optionparser.accepts("proxyPort").withRequiredArg().defaultsTo("8080").ofType(Integer.class);
@@ -83,7 +82,6 @@ public class Main {
         OptionSpec<String> optionspec15 = optionparser.accepts("uuid").withRequiredArg();
         OptionSpec<String> optionspec16 = optionparser.accepts("xuid").withOptionalArg().defaultsTo("");
         OptionSpec<String> optionspec17 = optionparser.accepts("clientId").withOptionalArg().defaultsTo("");
-        OptionSpec<String> optionspec18 = optionparser.accepts("accessToken").withRequiredArg().required();
         OptionSpec<String> optionspec19 = optionparser.accepts("version").withRequiredArg().required();
         OptionSpec<Integer> optionspec20 = optionparser.accepts("width").withRequiredArg().ofType(Integer.class).defaultsTo(854);
         OptionSpec<Integer> optionspec21 = optionparser.accepts("height").withRequiredArg().ofType(Integer.class).defaultsTo(480);
@@ -91,7 +89,6 @@ public class Main {
         OptionSpec<Integer> optionspec23 = optionparser.accepts("fullscreenHeight").withRequiredArg().ofType(Integer.class);
         OptionSpec<String> optionspec24 = optionparser.accepts("userProperties").withRequiredArg().defaultsTo("{}");
         OptionSpec<String> optionspec25 = optionparser.accepts("profileProperties").withRequiredArg().defaultsTo("{}");
-        OptionSpec<String> optionspec26 = optionparser.accepts("assetIndex").withRequiredArg();
         OptionSpec<String> optionspec27 = optionparser.accepts("userType").withRequiredArg().defaultsTo("legacy");
         OptionSpec<String> optionspec28 = optionparser.accepts("versionType").withRequiredArg().defaultsTo("release");
         OptionSpec<String> optionspec29 = optionparser.nonOptions();
@@ -170,23 +167,22 @@ public class Main {
             PropertyMap propertymap = GsonHelper.fromJson(gson, parseArgument(optionset, optionspec24), PropertyMap.class);
             PropertyMap propertymap1 = GsonHelper.fromJson(gson, parseArgument(optionset, optionspec25), PropertyMap.class);
             String s6 = parseArgument(optionset, optionspec28);
-            File file2 = optionset.has(optionspec8) ? parseArgument(optionset, optionspec8) : new File(file1, "assets/");
             File file3 = optionset.has(optionspec9) ? parseArgument(optionset, optionspec9) : new File(file1, "resourcepacks/");
             UUID uuid = hasValidUuid(optionspec15, optionset, logger)
                 ? UndashedUuid.fromStringLenient(optionspec15.value(optionset))
                 : UUIDUtil.createOfflinePlayerUUID(optionspec14.value(optionset));
-            String s7 = optionset.has(optionspec26) ? optionspec26.value(optionset) : null;
+            String s7 = null;
             String s8 = optionset.valueOf(optionspec16);
             String s9 = optionset.valueOf(optionspec17);
             String s10 = parseArgument(optionset, optionspec3);
             String s11 = unescapeJavaArgument(parseArgument(optionset, optionspec4));
             String s12 = unescapeJavaArgument(parseArgument(optionset, optionspec5));
             String s13 = unescapeJavaArgument(parseArgument(optionset, optionspec6));
-            User user = new User(optionspec14.value(optionset), uuid, optionspec18.value(optionset), emptyStringToEmptyOptional(s8), emptyStringToEmptyOptional(s9), user$type);
+            User user = new User(optionspec14.value(optionset), uuid, "", emptyStringToEmptyOptional(s8), emptyStringToEmptyOptional(s9), user$type);
             gameconfig = new GameConfig(
                 new GameConfig.UserData(user, propertymap, propertymap1, proxy),
                 new DisplayData(i, j, optionalint, optionalint1, flag),
-                new GameConfig.FolderData(file1, file3, file2, s7),
+                new GameConfig.FolderData(file1, file3, s7),
                 new GameConfig.GameData(flag1, s, s6, flag2, flag3, flag4),
                 new GameConfig.QuickPlayData(s10, s11, s12, s13)
             );

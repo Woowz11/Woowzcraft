@@ -44,11 +44,9 @@ public class ClientPackSource extends BuiltInPackSource {
     private static final PackSelectionConfig BUILT_IN_SELECTION_CONFIG = new PackSelectionConfig(false, Pack.Position.TOP, false);
     private static final ResourceLocation PACKS_DIR = ResourceLocation.withDefaultNamespace("resourcepacks");
     @Nullable
-    private final Path externalAssetDir;
 
-    public ClientPackSource(Path p_249324_, DirectoryValidator p_299963_) {
-        super(PackType.CLIENT_RESOURCES, createVanillaPackSource(p_249324_), PACKS_DIR, p_299963_);
-        this.externalAssetDir = this.findExplodedAssetPacks(p_249324_);
+    public ClientPackSource(DirectoryValidator p_299963_) {
+        super(PackType.CLIENT_RESOURCES, createVanillaPackSource(), PACKS_DIR, p_299963_);
     }
 
     private static PackLocationInfo createBuiltInPackLocation(String p_331520_, Component p_335955_) {
@@ -67,9 +65,9 @@ public class ClientPackSource extends BuiltInPackSource {
         return null;
     }
 
-    private static VanillaPackResources createVanillaPackSource(Path p_250749_) {
+    private static VanillaPackResources createVanillaPackSource() {
         VanillaPackResourcesBuilder vanillapackresourcesbuilder = new VanillaPackResourcesBuilder().setMetadata(BUILT_IN_METADATA).exposeNamespace("minecraft", "realms");
-        return vanillapackresourcesbuilder.applyDevelopmentConfig().pushJarResources().pushAssetPath(PackType.CLIENT_RESOURCES, p_250749_).build(VANILLA_PACK_INFO);
+        return vanillapackresourcesbuilder.applyDevelopmentConfig().pushJarResources().build(VANILLA_PACK_INFO);
     }
 
     @Override
@@ -93,8 +91,5 @@ public class ClientPackSource extends BuiltInPackSource {
     @Override
     protected void populatePackList(BiConsumer<String, Function<String, Pack>> p_249851_) {
         super.populatePackList(p_249851_);
-        if (this.externalAssetDir != null) {
-            this.discoverPacksInPath(this.externalAssetDir, p_249851_);
-        }
     }
 }

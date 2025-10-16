@@ -402,13 +402,12 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
         instance = this;
         this.clientStartTimeMs = System.currentTimeMillis();
         this.gameDirectory = p_91084_.location.gameDirectory;
-        File file1 = p_91084_.location.assetDirectory;
         this.resourcePackDirectory = p_91084_.location.resourcePackDirectory.toPath();
         this.launchedVersion = p_91084_.game.launchVersion;
         this.versionType = p_91084_.game.versionType;
         Path path = this.gameDirectory.toPath();
         this.directoryValidator = LevelStorageSource.parseValidator(path.resolve("allowed_symlinks.txt"));
-        ClientPackSource clientpacksource = new ClientPackSource(p_91084_.location.getExternalAssetSource(), this.directoryValidator);
+        ClientPackSource clientpacksource = new ClientPackSource(this.directoryValidator);
         this.downloadedPackSource = new DownloadedPackSource(this, path.resolve("downloads"), p_91084_.user);
         RepositorySource repositorysource = new FolderRepositorySource(this.resourcePackDirectory, PackType.CLIENT_RESOURCES, PackSource.DEFAULT, this.directoryValidator);
         this.resourcePackRepository = new PackRepository(clientpacksource, this.downloadedPackSource.createRepositorySource(), repositorysource);
@@ -496,7 +495,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
         this.resourceManager.registerReloadListener(this.textureManager);
         this.shaderManager = new ShaderManager(this.textureManager, this::triggerResourcePackRecovery);
         this.resourceManager.registerReloadListener(this.shaderManager);
-        this.skinManager = new SkinManager(file1.toPath().resolve("skins"), this.minecraftSessionService, this);
+        this.skinManager = new SkinManager(path.resolve("skins"), this.minecraftSessionService, this);
         this.levelSource = new LevelStorageSource(path.resolve("saves"), path.resolve("backups"), this.directoryValidator, this.fixerUpper);
         this.commandHistory = new CommandHistory(path);
         this.soundManager = new SoundManager(this.options);
