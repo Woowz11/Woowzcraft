@@ -1,8 +1,44 @@
 plugins {
     id 'java'
+    id 'application'
 }
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_17
-    targetCompatibility = JavaVersion.VERSION_17
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+repositories {
+    mavenCentral()
+    flatDir {
+        dirs 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+    implementation 'com.google.code.findbugs:jsr305:3.0.2'
+}
+
+application {
+    mainClass = "net.minecraft.client.main.Main"
+}
+
+tasks.withType(JavaExec) {
+    jvmArgs = [
+            "-Xmx2G", "-Xms1G",
+            "--add-exports", "java.base/sun.security.util=ALL-UNNAMED",
+            "--add-opens", "java.base/java.lang=ALL-UNNAMED"
+    ]
+    classpath = sourceSets.main.runtimeClasspath
+    args = [
+            "--version", "1.21.10",
+            "--gameDir", "${projectDir}/run",
+            "--assetsDir", "${projectDir}/assets",
+            "--width", "854",
+            "--height", "480"
+    ]
 }
