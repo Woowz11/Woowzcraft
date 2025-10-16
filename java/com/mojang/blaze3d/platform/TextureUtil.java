@@ -1,0 +1,108 @@
+package com.mojang.blaze3d.platform;
+
+import com.mojang.blaze3d.DontObfuscate;
+import com.mojang.blaze3d.buffers.GpuBuffer;
+import com.mojang.blaze3d.systems.CommandEncoder;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.textures.GpuTexture;
+import com.mojang.logging.LogUtils;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.ByteBuffer;
+import java.nio.channels.Channels;
+import java.nio.channels.ReadableByteChannel;
+import java.nio.channels.SeekableByteChannel;
+import java.nio.file.Path;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.IntUnaryOperator;
+import org.lwjgl.system.MemoryUtil;
+import org.slf4j.Logger;
+
+@DontObfuscate
+public class TextureUtil {
+   private static final Logger LOGGER = LogUtils.getLogger();
+   public static final int MIN_MIPMAP_LEVEL = 0;
+   private static final int DEFAULT_IMAGE_BUFFER_SIZE = 8192;
+
+   public static ByteBuffer readResource(InputStream $$0) throws IOException {
+      ReadableByteChannel $$1 = Channels.newChannel($$0);
+      return $$1 instanceof SeekableByteChannel $$2 ? readResource($$1, (int)$$2.size() + 1) : readResource($$1, 8192);
+   }
+
+   private static ByteBuffer readResource(ReadableByteChannel $$0, int $$1) throws IOException {
+      ByteBuffer $$2 = MemoryUtil.memAlloc($$1);
+
+      try {
+         while($$0.read($$2) != -1) {
+            if (!$$2.hasRemaining()) {
+               $$2 = MemoryUtil.memRealloc($$2, $$2.capacity() * 2);
+            }
+         }
+
+         return $$2;
+      } catch (IOException var4) {
+         MemoryUtil.memFree($$2);
+         throw var4;
+      }
+   }
+
+   public static void writeAsPNG(Path $$0, String $$1, GpuTexture $$2, int $$3, IntUnaryOperator $$4) {
+      RenderSystem.assertOnRenderThread();
+      int $$5 = 0;
+
+      for(int $$6 = 0; $$6 <= $$3; ++$$6) {
+         $$5 += $$2.getFormat().pixelSize() * $$2.getWidth($$6) * $$2.getHeight($$6);
+      }
+
+      GpuBuffer $$7 = RenderSystem.getDevice().createBuffer(() -> "Texture output buffer", 9, $$5);
+      CommandEncoder $$8 = RenderSystem.getDevice().createCommandEncoder();
+      Runnable $$9 = () -> {
+         try (GpuBuffer.MappedView $$7xx = $$8.mapBuffer($$7, true, false)) {
+            int $$8xx = 0;
+
+            for(int $$9xx = 0; $$9xx <= $$3; ++$$9xx) {
+               int $$10xx = $$2.getWidth($$9xx);
+               int $$11xx = $$2.getHeight($$9xx);
+
+               try (NativeImage $$12xx = new NativeImage($$10xx, $$11xx, false)) {
+                  for(int $$13 = 0; $$13 < $$11xx; ++$$13) {
+                     for(int $$14 = 0; $$14 < $$10xx; ++$$14) {
+                        int $$15 = $$7xx.data().getInt($$8xx + ($$14 + $$13 * $$10xx) * $$2.getFormat().pixelSize());
+                        $$12xx.setPixelABGR($$14, $$13, $$4.applyAsInt($$15));
+                     }
+                  }
+
+                  Path $$16 = $$0.resolve($$1 + "_" + $$9xx + ".png");
+                  $$12xx.writeToFile($$16);
+                  LOGGER.debug("Exported png to: {}", $$16.toAbsolutePath());
+               } catch (IOException var19) {
+                  LOGGER.debug("Unable to write: ", var19);
+               }
+
+               $$8xx += $$2.getFormat().pixelSize() * $$10xx * $$11xx;
+            }
+         }
+
+         $$7.close();
+      };
+      AtomicInteger $$10 = new AtomicInteger();
+      int $$11 = 0;
+
+      for(int $$12 = 0; $$12 <= $$3; ++$$12) {
+         $$8.copyTextureToBuffer($$2, $$7, $$11, () -> {
+            if ($$10.getAndIncrement() == $$3) {
+               $$9.run();
+            }
+         }, $$12);
+         $$11 += $$2.getFormat().pixelSize() * $$2.getWidth($$12) * $$2.getHeight($$12);
+      }
+   }
+
+   public static Path getDebugTexturePath(Path $$0) {
+      return $$0.resolve("screenshots").resolve("debug");
+   }
+
+   public static Path getDebugTexturePath() {
+      return getDebugTexturePath(Path.of("."));
+   }
+}
