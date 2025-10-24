@@ -34,21 +34,21 @@ public class EndRodBlock extends RodBlock {
     }
 
     @Override
-    public void animateTick(BlockState p_221107_, Level p_221108_, BlockPos p_221109_, RandomSource p_221110_) {
-        Direction direction = p_221107_.getValue(FACING);
-        double d0 = (double)p_221109_.getX() + 0.55 - (double)(p_221110_.nextFloat() * 0.1F);
-        double d1 = (double)p_221109_.getY() + 0.55 - (double)(p_221110_.nextFloat() * 0.1F);
-        double d2 = (double)p_221109_.getZ() + 0.55 - (double)(p_221110_.nextFloat() * 0.1F);
-        double d3 = (double)(0.4F - (p_221110_.nextFloat() + p_221110_.nextFloat()) * 0.4F);
-        if (p_221110_.nextInt(5) == 0) {
-            p_221108_.addParticle(
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        Direction direction = BS.getValue(FACING);
+        double d0 = (double) BP.getX() + 0.55 - (double)(RS.nextFloat() * 0.1F);
+        double d1 = (double) BP.getY() + 0.55 - (double)(RS.nextFloat() * 0.1F);
+        double d2 = (double) BP.getZ() + 0.55 - (double)(RS.nextFloat() * 0.1F);
+        double d3 = (double)(0.4F - (RS.nextFloat() + RS.nextFloat()) * 0.4F);
+        if (RS.nextInt(5) == 0) {
+            L.addParticle(
                 ParticleTypes.END_ROD,
                 d0 + (double)direction.getStepX() * d3,
                 d1 + (double)direction.getStepY() * d3,
                 d2 + (double)direction.getStepZ() * d3,
-                p_221110_.nextGaussian() * 0.005,
-                p_221110_.nextGaussian() * 0.005,
-                p_221110_.nextGaussian() * 0.005
+                RS.nextGaussian() * 0.005,
+                RS.nextGaussian() * 0.005,
+                RS.nextGaussian() * 0.005
             );
         }
     }

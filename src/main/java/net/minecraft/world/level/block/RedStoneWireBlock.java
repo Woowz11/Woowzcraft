@@ -441,20 +441,20 @@ public class RedStoneWireBlock extends Block {
     }
 
     @Override
-    public void animateTick(BlockState p_221932_, Level p_221933_, BlockPos p_221934_, RandomSource p_221935_) {
-        int i = p_221932_.getValue(POWER);
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        int i = BS.getValue(POWER);
         if (i != 0) {
             for (Direction direction : Direction.Plane.HORIZONTAL) {
-                RedstoneSide redstoneside = p_221932_.getValue(PROPERTY_BY_DIRECTION.get(direction));
+                RedstoneSide redstoneside = BS.getValue(PROPERTY_BY_DIRECTION.get(direction));
                 switch (redstoneside) {
                     case UP:
-                        spawnParticlesAlongLine(p_221933_, p_221935_, p_221934_, COLORS[i], direction, Direction.UP, -0.5F, 0.5F);
+                        spawnParticlesAlongLine(L, RS, BP, COLORS[i], direction, Direction.UP, -0.5F, 0.5F);
                     case SIDE:
-                        spawnParticlesAlongLine(p_221933_, p_221935_, p_221934_, COLORS[i], Direction.DOWN, direction, 0.0F, 0.5F);
+                        spawnParticlesAlongLine(L, RS, BP, COLORS[i], Direction.DOWN, direction, 0.0F, 0.5F);
                         break;
                     case NONE:
                     default:
-                        spawnParticlesAlongLine(p_221933_, p_221935_, p_221934_, COLORS[i], Direction.DOWN, direction, 0.0F, 0.3F);
+                        spawnParticlesAlongLine(L, RS, BP, COLORS[i], Direction.DOWN, direction, 0.0F, 0.3F);
                 }
             }
         }

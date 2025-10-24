@@ -55,14 +55,12 @@ public abstract class AbstractCandleBlock extends Block {
     }
 
     @Override
-    public void animateTick(BlockState p_220697_, Level p_220698_, BlockPos p_220699_, RandomSource p_220700_) {
-        if (p_220697_.getValue(LIT)) {
-            this.getParticleOffsets(p_220697_)
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        if (BS.getValue(LIT)) {
+            this.getParticleOffsets(BS)
                 .forEach(
-                    p_220695_ -> addParticlesAndSound(
-                            p_220698_,
-                            p_220695_.add((double)p_220699_.getX(), (double)p_220699_.getY(), (double)p_220699_.getZ()),
-                            p_220700_
+                    p_220695_ -> addParticlesAndSound(L,
+                            p_220695_.add((double) BP.getX(), (double) BP.getY(), (double) BP.getZ()), RS
                         )
                 );
         }

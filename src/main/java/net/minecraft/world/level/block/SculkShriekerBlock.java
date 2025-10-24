@@ -62,15 +62,15 @@ public class SculkShriekerBlock extends BaseEntityBlock implements SimpleWaterlo
     }
 
     @Override
-    public void stepOn(Level p_222177_, BlockPos p_222178_, BlockState p_222179_, Entity p_222180_) {
-        if (p_222177_ instanceof ServerLevel serverlevel) {
-            ServerPlayer serverplayer = SculkShriekerBlockEntity.tryGetPlayer(p_222180_);
+    public void stepOn(Level L, BlockPos BP, BlockState BS, Entity E) {
+        if (L instanceof ServerLevel serverlevel) {
+            ServerPlayer serverplayer = SculkShriekerBlockEntity.tryGetPlayer(E);
             if (serverplayer != null) {
-                serverlevel.getBlockEntity(p_222178_, BlockEntityType.SCULK_SHRIEKER).ifPresent(p_222163_ -> p_222163_.tryShriek(serverlevel, serverplayer));
+                serverlevel.getBlockEntity(BP, BlockEntityType.SCULK_SHRIEKER).ifPresent(p_222163_ -> p_222163_.tryShriek(serverlevel, serverplayer));
             }
         }
 
-        super.stepOn(p_222177_, p_222178_, p_222179_, p_222180_);
+        super.stepOn(L, BP, BS, E);
     }
 
     @Override

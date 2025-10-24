@@ -138,9 +138,9 @@ public class LeverBlock extends FaceAttachedHorizontalDirectionalBlock {
     }
 
     @Override
-    public void animateTick(BlockState p_221395_, Level p_221396_, BlockPos p_221397_, RandomSource p_221398_) {
-        if (p_221395_.getValue(POWERED) && p_221398_.nextFloat() < 0.25F) {
-            makeParticle(p_221395_, p_221396_, p_221397_, 0.5F);
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        if (BS.getValue(POWERED) && RS.nextFloat() < 0.25F) {
+            makeParticle(BS, L, BP, 0.5F);
         }
     }
 

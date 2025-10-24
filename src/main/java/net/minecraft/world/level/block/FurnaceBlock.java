@@ -52,24 +52,24 @@ public class FurnaceBlock extends AbstractFurnaceBlock {
     }
 
     @Override
-    public void animateTick(BlockState p_221253_, Level p_221254_, BlockPos p_221255_, RandomSource p_221256_) {
-        if (p_221253_.getValue(LIT)) {
-            double d0 = (double)p_221255_.getX() + 0.5;
-            double d1 = (double)p_221255_.getY();
-            double d2 = (double)p_221255_.getZ() + 0.5;
-            if (p_221256_.nextDouble() < 0.1) {
-                p_221254_.playLocalSound(d0, d1, d2, SoundEvents.FURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 1.0F, 1.0F, false);
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        if (BS.getValue(LIT)) {
+            double d0 = (double) BP.getX() + 0.5;
+            double d1 = (double) BP.getY();
+            double d2 = (double) BP.getZ() + 0.5;
+            if (RS.nextDouble() < 0.1) {
+                L.playLocalSound(d0, d1, d2, SoundEvents.FURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 1.0F, 1.0F, false);
             }
 
-            Direction direction = p_221253_.getValue(FACING);
+            Direction direction = BS.getValue(FACING);
             Direction.Axis direction$axis = direction.getAxis();
             double d3 = 0.52;
-            double d4 = p_221256_.nextDouble() * 0.6 - 0.3;
+            double d4 = RS.nextDouble() * 0.6 - 0.3;
             double d5 = direction$axis == Direction.Axis.X ? (double)direction.getStepX() * 0.52 : d4;
-            double d6 = p_221256_.nextDouble() * 6.0 / 16.0;
+            double d6 = RS.nextDouble() * 6.0 / 16.0;
             double d7 = direction$axis == Direction.Axis.Z ? (double)direction.getStepZ() * 0.52 : d4;
-            p_221254_.addParticle(ParticleTypes.SMOKE, d0 + d5, d1 + d6, d2 + d7, 0.0, 0.0, 0.0);
-            p_221254_.addParticle(ParticleTypes.FLAME, d0 + d5, d1 + d6, d2 + d7, 0.0, 0.0, 0.0);
+            L.addParticle(ParticleTypes.SMOKE, d0 + d5, d1 + d6, d2 + d7, 0.0, 0.0, 0.0);
+            L.addParticle(ParticleTypes.FLAME, d0 + d5, d1 + d6, d2 + d7, 0.0, 0.0, 0.0);
         }
     }
 }

@@ -100,14 +100,14 @@ public class BrushableBlock extends BaseEntityBlock implements Fallable {
     }
 
     @Override
-    public void animateTick(BlockState p_277390_, Level p_277525_, BlockPos p_278107_, RandomSource p_277574_) {
-        if (p_277574_.nextInt(16) == 0) {
-            BlockPos blockpos = p_278107_.below();
-            if (FallingBlock.isFree(p_277525_.getBlockState(blockpos))) {
-                double d0 = (double)p_278107_.getX() + p_277574_.nextDouble();
-                double d1 = (double)p_278107_.getY() - 0.05;
-                double d2 = (double)p_278107_.getZ() + p_277574_.nextDouble();
-                p_277525_.addParticle(new BlockParticleOption(ParticleTypes.FALLING_DUST, p_277390_), d0, d1, d2, 0.0, 0.0, 0.0);
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        if (RS.nextInt(16) == 0) {
+            BlockPos blockpos = BP.below();
+            if (FallingBlock.isFree(L.getBlockState(blockpos))) {
+                double d0 = (double) BP.getX() + RS.nextDouble();
+                double d1 = (double) BP.getY() - 0.05;
+                double d2 = (double) BP.getZ() + RS.nextDouble();
+                L.addParticle(new BlockParticleOption(ParticleTypes.FALLING_DUST, BS), d0, d1, d2, 0.0, 0.0, 0.0);
             }
         }
     }

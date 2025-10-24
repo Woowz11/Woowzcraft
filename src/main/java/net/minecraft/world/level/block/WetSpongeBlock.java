@@ -33,30 +33,30 @@ public class WetSpongeBlock extends Block {
     }
 
     @Override
-    public void animateTick(BlockState p_222682_, Level p_222683_, BlockPos p_222684_, RandomSource p_222685_) {
-        Direction direction = Direction.getRandom(p_222685_);
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        Direction direction = Direction.getRandom(RS);
         if (direction != Direction.UP) {
-            BlockPos blockpos = p_222684_.relative(direction);
-            BlockState blockstate = p_222683_.getBlockState(blockpos);
-            if (!p_222682_.canOcclude() || !blockstate.isFaceSturdy(p_222683_, blockpos, direction.getOpposite())) {
-                double d0 = (double)p_222684_.getX();
-                double d1 = (double)p_222684_.getY();
-                double d2 = (double)p_222684_.getZ();
+            BlockPos blockpos = BP.relative(direction);
+            BlockState blockstate = L.getBlockState(blockpos);
+            if (!BS.canOcclude() || !blockstate.isFaceSturdy(L, blockpos, direction.getOpposite())) {
+                double d0 = (double) BP.getX();
+                double d1 = (double) BP.getY();
+                double d2 = (double) BP.getZ();
                 if (direction == Direction.DOWN) {
                     d1 -= 0.05;
-                    d0 += p_222685_.nextDouble();
-                    d2 += p_222685_.nextDouble();
+                    d0 += RS.nextDouble();
+                    d2 += RS.nextDouble();
                 } else {
-                    d1 += p_222685_.nextDouble() * 0.8;
+                    d1 += RS.nextDouble() * 0.8;
                     if (direction.getAxis() == Direction.Axis.X) {
-                        d2 += p_222685_.nextDouble();
+                        d2 += RS.nextDouble();
                         if (direction == Direction.EAST) {
                             d0++;
                         } else {
                             d0 += 0.05;
                         }
                     } else {
-                        d0 += p_222685_.nextDouble();
+                        d0 += RS.nextDouble();
                         if (direction == Direction.SOUTH) {
                             d2++;
                         } else {
@@ -65,7 +65,7 @@ public class WetSpongeBlock extends Block {
                     }
                 }
 
-                p_222683_.addParticle(ParticleTypes.DRIPPING_WATER, d0, d1, d2, 0.0, 0.0, 0.0);
+                L.addParticle(ParticleTypes.DRIPPING_WATER, d0, d1, d2, 0.0, 0.0, 0.0);
             }
         }
     }

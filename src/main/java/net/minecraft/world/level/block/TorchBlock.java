@@ -40,11 +40,11 @@ public class TorchBlock extends BaseTorchBlock {
     }
 
     @Override
-    public void animateTick(BlockState p_222593_, Level p_222594_, BlockPos p_222595_, RandomSource p_222596_) {
-        double d0 = (double)p_222595_.getX() + 0.5;
-        double d1 = (double)p_222595_.getY() + 0.7;
-        double d2 = (double)p_222595_.getZ() + 0.5;
-        p_222594_.addParticle(ParticleTypes.SMOKE, d0, d1, d2, 0.0, 0.0, 0.0);
-        p_222594_.addParticle(this.flameParticle, d0, d1, d2, 0.0, 0.0, 0.0);
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        double d0 = (double) BP.getX() + 0.5;
+        double d1 = (double) BP.getY() + 0.7;
+        double d2 = (double) BP.getZ() + 0.5;
+        L.addParticle(ParticleTypes.SMOKE, d0, d1, d2, 0.0, 0.0, 0.0);
+        L.addParticle(this.flameParticle, d0, d1, d2, 0.0, 0.0, 0.0);
     }
 }

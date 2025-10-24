@@ -68,14 +68,14 @@ public class RedstoneWallTorchBlock extends RedstoneTorchBlock {
     }
 
     @Override
-    public void animateTick(BlockState p_221959_, Level p_221960_, BlockPos p_221961_, RandomSource p_221962_) {
-        if (p_221959_.getValue(LIT)) {
-            Direction direction = p_221959_.getValue(FACING).getOpposite();
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        if (BS.getValue(LIT)) {
+            Direction direction = BS.getValue(FACING).getOpposite();
             double d0 = 0.27;
-            double d1 = (double)p_221961_.getX() + 0.5 + (p_221962_.nextDouble() - 0.5) * 0.2 + 0.27 * (double)direction.getStepX();
-            double d2 = (double)p_221961_.getY() + 0.7 + (p_221962_.nextDouble() - 0.5) * 0.2 + 0.22;
-            double d3 = (double)p_221961_.getZ() + 0.5 + (p_221962_.nextDouble() - 0.5) * 0.2 + 0.27 * (double)direction.getStepZ();
-            p_221960_.addParticle(DustParticleOptions.REDSTONE, d1, d2, d3, 0.0, 0.0, 0.0);
+            double d1 = (double) BP.getX() + 0.5 + (RS.nextDouble() - 0.5) * 0.2 + 0.27 * (double)direction.getStepX();
+            double d2 = (double) BP.getY() + 0.7 + (RS.nextDouble() - 0.5) * 0.2 + 0.22;
+            double d3 = (double) BP.getZ() + 0.5 + (RS.nextDouble() - 0.5) * 0.2 + 0.27 * (double)direction.getStepZ();
+            L.addParticle(DustParticleOptions.REDSTONE, d1, d2, d3, 0.0, 0.0, 0.0);
         }
     }
 

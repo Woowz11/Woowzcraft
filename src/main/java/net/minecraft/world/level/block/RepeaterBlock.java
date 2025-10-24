@@ -93,21 +93,21 @@ public class RepeaterBlock extends DiodeBlock {
     }
 
     @Override
-    public void animateTick(BlockState p_221964_, Level p_221965_, BlockPos p_221966_, RandomSource p_221967_) {
-        if (p_221964_.getValue(POWERED)) {
-            Direction direction = p_221964_.getValue(FACING);
-            double d0 = (double)p_221966_.getX() + 0.5 + (p_221967_.nextDouble() - 0.5) * 0.2;
-            double d1 = (double)p_221966_.getY() + 0.4 + (p_221967_.nextDouble() - 0.5) * 0.2;
-            double d2 = (double)p_221966_.getZ() + 0.5 + (p_221967_.nextDouble() - 0.5) * 0.2;
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        if (BS.getValue(POWERED)) {
+            Direction direction = BS.getValue(FACING);
+            double d0 = (double) BP.getX() + 0.5 + (RS.nextDouble() - 0.5) * 0.2;
+            double d1 = (double) BP.getY() + 0.4 + (RS.nextDouble() - 0.5) * 0.2;
+            double d2 = (double) BP.getZ() + 0.5 + (RS.nextDouble() - 0.5) * 0.2;
             float f = -5.0F;
-            if (p_221967_.nextBoolean()) {
-                f = (float)(p_221964_.getValue(DELAY) * 2 - 1);
+            if (RS.nextBoolean()) {
+                f = (float)(BS.getValue(DELAY) * 2 - 1);
             }
 
             f /= 16.0F;
             double d3 = (double)(f * (float)direction.getStepX());
             double d4 = (double)(f * (float)direction.getStepZ());
-            p_221965_.addParticle(DustParticleOptions.REDSTONE, d0 + d3, d1, d2 + d4, 0.0, 0.0, 0.0);
+            L.addParticle(DustParticleOptions.REDSTONE, d0 + d3, d1, d2 + d4, 0.0, 0.0, 0.0);
         }
     }
 

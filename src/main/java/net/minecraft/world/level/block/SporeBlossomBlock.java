@@ -53,25 +53,25 @@ public class SporeBlossomBlock extends Block {
     }
 
     @Override
-    public void animateTick(BlockState p_222503_, Level p_222504_, BlockPos p_222505_, RandomSource p_222506_) {
-        int i = p_222505_.getX();
-        int j = p_222505_.getY();
-        int k = p_222505_.getZ();
-        double d0 = (double)i + p_222506_.nextDouble();
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        int i = BP.getX();
+        int j = BP.getY();
+        int k = BP.getZ();
+        double d0 = (double)i + RS.nextDouble();
         double d1 = (double)j + 0.7;
-        double d2 = (double)k + p_222506_.nextDouble();
-        p_222504_.addParticle(ParticleTypes.FALLING_SPORE_BLOSSOM, d0, d1, d2, 0.0, 0.0, 0.0);
+        double d2 = (double)k + RS.nextDouble();
+        L.addParticle(ParticleTypes.FALLING_SPORE_BLOSSOM, d0, d1, d2, 0.0, 0.0, 0.0);
         BlockPos.MutableBlockPos blockpos$mutableblockpos = new BlockPos.MutableBlockPos();
 
         for (int l = 0; l < 14; l++) {
-            blockpos$mutableblockpos.set(i + Mth.nextInt(p_222506_, -10, 10), j - p_222506_.nextInt(10), k + Mth.nextInt(p_222506_, -10, 10));
-            BlockState blockstate = p_222504_.getBlockState(blockpos$mutableblockpos);
-            if (!blockstate.isCollisionShapeFullBlock(p_222504_, blockpos$mutableblockpos)) {
-                p_222504_.addParticle(
+            blockpos$mutableblockpos.set(i + Mth.nextInt(RS, -10, 10), j - RS.nextInt(10), k + Mth.nextInt(RS, -10, 10));
+            BlockState blockstate = L.getBlockState(blockpos$mutableblockpos);
+            if (!blockstate.isCollisionShapeFullBlock(L, blockpos$mutableblockpos)) {
+                L.addParticle(
                     ParticleTypes.SPORE_BLOSSOM_AIR,
-                    (double)blockpos$mutableblockpos.getX() + p_222506_.nextDouble(),
-                    (double)blockpos$mutableblockpos.getY() + p_222506_.nextDouble(),
-                    (double)blockpos$mutableblockpos.getZ() + p_222506_.nextDouble(),
+                    (double)blockpos$mutableblockpos.getX() + RS.nextDouble(),
+                    (double)blockpos$mutableblockpos.getY() + RS.nextDouble(),
+                    (double)blockpos$mutableblockpos.getZ() + RS.nextDouble(),
                     0.0,
                     0.0,
                     0.0

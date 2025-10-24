@@ -47,13 +47,13 @@ public class SlimeBlock extends HalfTransparentBlock {
     }
 
     @Override
-    public void stepOn(Level p_154573_, BlockPos p_154574_, BlockState p_154575_, Entity p_154576_) {
-        double d0 = Math.abs(p_154576_.getDeltaMovement().y);
-        if (d0 < 0.1 && !p_154576_.isSteppingCarefully()) {
+    public void stepOn(Level L, BlockPos BP, BlockState BS, Entity E) {
+        double d0 = Math.abs(E.getDeltaMovement().y);
+        if (d0 < 0.1 && !E.isSteppingCarefully()) {
             double d1 = 0.4 + d0 * 0.2;
-            p_154576_.setDeltaMovement(p_154576_.getDeltaMovement().multiply(d1, 1.0, d1));
+            E.setDeltaMovement(E.getDeltaMovement().multiply(d1, 1.0, d1));
         }
 
-        super.stepOn(p_154573_, p_154574_, p_154575_, p_154576_);
+        super.stepOn(L, BP, BS, E);
     }
 }

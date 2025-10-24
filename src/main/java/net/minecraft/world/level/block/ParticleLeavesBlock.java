@@ -38,13 +38,13 @@ public class ParticleLeavesBlock extends LeavesBlock {
     }
 
     @Override
-    public void animateTick(BlockState p_376517_, Level p_377736_, BlockPos p_376886_, RandomSource p_376818_) {
-        super.animateTick(p_376517_, p_377736_, p_376886_, p_376818_);
-        if (p_376818_.nextInt(this.chance) == 0) {
-            BlockPos blockpos = p_376886_.below();
-            BlockState blockstate = p_377736_.getBlockState(blockpos);
-            if (!isFaceFull(blockstate.getCollisionShape(p_377736_, blockpos), Direction.UP)) {
-                ParticleUtils.spawnParticleBelow(p_377736_, p_376886_, p_376818_, this.particle);
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        super.animateTick(BS, L, BP, RS);
+        if (RS.nextInt(this.chance) == 0) {
+            BlockPos blockpos = BP.below();
+            BlockState blockstate = L.getBlockState(blockpos);
+            if (!isFaceFull(blockstate.getCollisionShape(L, blockpos), Direction.UP)) {
+                ParticleUtils.spawnParticleBelow(L, BP, RS, this.particle);
             }
         }
     }

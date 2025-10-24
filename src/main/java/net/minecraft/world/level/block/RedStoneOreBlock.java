@@ -42,12 +42,12 @@ public class RedStoneOreBlock extends Block {
     }
 
     @Override
-    public void stepOn(Level p_154299_, BlockPos p_154300_, BlockState p_154301_, Entity p_154302_) {
-        if (!p_154302_.isSteppingCarefully()) {
-            interact(p_154301_, p_154299_, p_154300_);
+    public void stepOn(Level L, BlockPos BP, BlockState BS, Entity E) {
+        if (!E.isSteppingCarefully()) {
+            interact(BS, L, BP);
         }
 
-        super.stepOn(p_154299_, p_154300_, p_154301_, p_154302_);
+        super.stepOn(L, BP, BS, E);
     }
 
     @Override
@@ -93,9 +93,9 @@ public class RedStoneOreBlock extends Block {
     }
 
     @Override
-    public void animateTick(BlockState p_221913_, Level p_221914_, BlockPos p_221915_, RandomSource p_221916_) {
-        if (p_221913_.getValue(LIT)) {
-            spawnParticles(p_221914_, p_221915_);
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        if (BS.getValue(LIT)) {
+            spawnParticles(L, BP);
         }
     }
 

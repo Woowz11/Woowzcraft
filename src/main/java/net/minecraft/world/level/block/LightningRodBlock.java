@@ -102,11 +102,11 @@ public class LightningRodBlock extends RodBlock implements SimpleWaterloggedBloc
     }
 
     @Override
-    public void animateTick(BlockState p_221405_, Level p_221406_, BlockPos p_221407_, RandomSource p_221408_) {
-        if (p_221406_.isThundering()
-            && (long)p_221406_.random.nextInt(200) <= p_221406_.getGameTime() % 200L
-            && p_221407_.getY() == p_221406_.getHeight(Heightmap.Types.WORLD_SURFACE, p_221407_.getX(), p_221407_.getZ()) - 1) {
-            ParticleUtils.spawnParticlesAlongAxis(p_221405_.getValue(FACING).getAxis(), p_221406_, p_221407_, 0.125, ParticleTypes.ELECTRIC_SPARK, UniformInt.of(1, 2));
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        if (L.isThundering()
+            && (long) L.random.nextInt(200) <= L.getGameTime() % 200L
+            && BP.getY() == L.getHeight(Heightmap.Types.WORLD_SURFACE, BP.getX(), BP.getZ()) - 1) {
+            ParticleUtils.spawnParticlesAlongAxis(BS.getValue(FACING).getAxis(), L, BP, 0.125, ParticleTypes.ELECTRIC_SPARK, UniformInt.of(1, 2));
         }
     }
 

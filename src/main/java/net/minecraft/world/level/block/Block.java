@@ -16,6 +16,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.IdMapper;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -249,10 +250,10 @@ public class Block extends BlockBehaviour implements ItemLike {
         return SHAPE_FULL_BLOCK_CACHE.getUnchecked(p_49917_);
     }
 
-    public void animateTick(BlockState p_220827_, Level p_220828_, BlockPos p_220829_, RandomSource p_220830_) {
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
     }
 
-    public void destroy(LevelAccessor p_49860_, BlockPos p_49861_, BlockState p_49862_) {
+    public void destroy(LevelAccessor LA, BlockPos BP, BlockState BS) {
     }
 
     public static List<ItemStack> getDrops(BlockState p_49870_, ServerLevel p_49871_, BlockPos p_49872_, @Nullable BlockEntity p_49873_) {
@@ -342,7 +343,8 @@ public class Block extends BlockBehaviour implements ItemLike {
     public void wasExploded(ServerLevel p_361938_, BlockPos p_49845_, Explosion p_49846_) {
     }
 
-    public void stepOn(Level p_152431_, BlockPos p_152432_, BlockState p_152433_, Entity p_152434_) {
+    public void stepOn(Level L, BlockPos BP, BlockState BS, Entity E) {
+        //E.addDeltaMovement(new Vec3(0, 1 ,0));
     }
 
     @Nullable

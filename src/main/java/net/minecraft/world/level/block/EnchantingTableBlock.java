@@ -62,19 +62,19 @@ public class EnchantingTableBlock extends BaseEntityBlock {
     }
 
     @Override
-    public void animateTick(BlockState p_334651_, Level p_328070_, BlockPos p_335832_, RandomSource p_335180_) {
-        super.animateTick(p_334651_, p_328070_, p_335832_, p_335180_);
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        super.animateTick(BS, L, BP, RS);
 
         for (BlockPos blockpos : BOOKSHELF_OFFSETS) {
-            if (p_335180_.nextInt(16) == 0 && isValidBookShelf(p_328070_, p_335832_, blockpos)) {
-                p_328070_.addParticle(
+            if (RS.nextInt(16) == 0 && isValidBookShelf(L, BP, blockpos)) {
+                L.addParticle(
                     ParticleTypes.ENCHANT,
-                    (double)p_335832_.getX() + 0.5,
-                    (double)p_335832_.getY() + 2.0,
-                    (double)p_335832_.getZ() + 0.5,
-                    (double)((float)blockpos.getX() + p_335180_.nextFloat()) - 0.5,
-                    (double)((float)blockpos.getY() - p_335180_.nextFloat() - 1.0F),
-                    (double)((float)blockpos.getZ() + p_335180_.nextFloat()) - 0.5
+                    (double) BP.getX() + 0.5,
+                    (double) BP.getY() + 2.0,
+                    (double) BP.getZ() + 0.5,
+                    (double)((float)blockpos.getX() + RS.nextFloat()) - 0.5,
+                    (double)((float)blockpos.getY() - RS.nextFloat() - 1.0F),
+                    (double)((float)blockpos.getZ() + RS.nextFloat()) - 0.5
                 );
             }
         }

@@ -68,14 +68,14 @@ public class CreakingHeartBlock extends BaseEntityBlock {
     }
 
     @Override
-    public void animateTick(BlockState p_363486_, Level p_367731_, BlockPos p_364380_, RandomSource p_362325_) {
-        if (isNaturalNight(p_367731_)) {
-            if (p_363486_.getValue(ACTIVE)) {
-                if (p_362325_.nextInt(16) == 0 && isSurroundedByLogs(p_367731_, p_364380_)) {
-                    p_367731_.playLocalSound(
-                        (double)p_364380_.getX(),
-                        (double)p_364380_.getY(),
-                        (double)p_364380_.getZ(),
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        if (isNaturalNight(L)) {
+            if (BS.getValue(ACTIVE)) {
+                if (RS.nextInt(16) == 0 && isSurroundedByLogs(L, BP)) {
+                    L.playLocalSound(
+                        (double) BP.getX(),
+                        (double) BP.getY(),
+                        (double) BP.getZ(),
                         SoundEvents.CREAKING_HEART_IDLE,
                         SoundSource.BLOCKS,
                         1.0F,

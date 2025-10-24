@@ -138,13 +138,13 @@ public class LeavesBlock extends Block implements SimpleWaterloggedBlock {
     }
 
     @Override
-    public void animateTick(BlockState p_221374_, Level p_221375_, BlockPos p_221376_, RandomSource p_221377_) {
-        if (p_221375_.isRainingAt(p_221376_.above())) {
-            if (p_221377_.nextInt(15) == 1) {
-                BlockPos blockpos = p_221376_.below();
-                BlockState blockstate = p_221375_.getBlockState(blockpos);
-                if (!blockstate.canOcclude() || !blockstate.isFaceSturdy(p_221375_, blockpos, Direction.UP)) {
-                    ParticleUtils.spawnParticleBelow(p_221375_, p_221376_, p_221377_, ParticleTypes.DRIPPING_WATER);
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        if (L.isRainingAt(BP.above())) {
+            if (RS.nextInt(15) == 1) {
+                BlockPos blockpos = BP.below();
+                BlockState blockstate = L.getBlockState(blockpos);
+                if (!blockstate.canOcclude() || !blockstate.isFaceSturdy(L, blockpos, Direction.UP)) {
+                    ParticleUtils.spawnParticleBelow(L, BP, RS, ParticleTypes.DRIPPING_WATER);
                 }
             }
         }

@@ -77,11 +77,11 @@ public class BrewingStandBlock extends BaseEntityBlock {
     }
 
     @Override
-    public void animateTick(BlockState p_220883_, Level p_220884_, BlockPos p_220885_, RandomSource p_220886_) {
-        double d0 = (double)p_220885_.getX() + 0.4 + (double)p_220886_.nextFloat() * 0.2;
-        double d1 = (double)p_220885_.getY() + 0.7 + (double)p_220886_.nextFloat() * 0.3;
-        double d2 = (double)p_220885_.getZ() + 0.4 + (double)p_220886_.nextFloat() * 0.2;
-        p_220884_.addParticle(ParticleTypes.SMOKE, d0, d1, d2, 0.0, 0.0, 0.0);
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        double d0 = (double) BP.getX() + 0.4 + (double) RS.nextFloat() * 0.2;
+        double d1 = (double) BP.getY() + 0.7 + (double) RS.nextFloat() * 0.3;
+        double d2 = (double) BP.getZ() + 0.4 + (double) RS.nextFloat() * 0.2;
+        L.addParticle(ParticleTypes.SMOKE, d0, d1, d2, 0.0, 0.0, 0.0);
     }
 
     @Override

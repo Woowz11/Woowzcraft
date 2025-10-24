@@ -51,16 +51,16 @@ public class SmokerBlock extends AbstractFurnaceBlock {
     }
 
     @Override
-    public void animateTick(BlockState p_222443_, Level p_222444_, BlockPos p_222445_, RandomSource p_222446_) {
-        if (p_222443_.getValue(LIT)) {
-            double d0 = (double)p_222445_.getX() + 0.5;
-            double d1 = (double)p_222445_.getY();
-            double d2 = (double)p_222445_.getZ() + 0.5;
-            if (p_222446_.nextDouble() < 0.1) {
-                p_222444_.playLocalSound(d0, d1, d2, SoundEvents.SMOKER_SMOKE, SoundSource.BLOCKS, 1.0F, 1.0F, false);
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        if (BS.getValue(LIT)) {
+            double d0 = (double) BP.getX() + 0.5;
+            double d1 = (double) BP.getY();
+            double d2 = (double) BP.getZ() + 0.5;
+            if (RS.nextDouble() < 0.1) {
+                L.playLocalSound(d0, d1, d2, SoundEvents.SMOKER_SMOKE, SoundSource.BLOCKS, 1.0F, 1.0F, false);
             }
 
-            p_222444_.addParticle(ParticleTypes.SMOKE, d0, d1 + 1.1, d2, 0.0, 0.0, 0.0);
+            L.addParticle(ParticleTypes.SMOKE, d0, d1 + 1.1, d2, 0.0, 0.0, 0.0);
         }
     }
 }

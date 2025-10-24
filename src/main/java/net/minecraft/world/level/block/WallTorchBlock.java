@@ -109,18 +109,18 @@ public class WallTorchBlock extends TorchBlock {
     }
 
     @Override
-    public void animateTick(BlockState p_222660_, Level p_222661_, BlockPos p_222662_, RandomSource p_222663_) {
-        Direction direction = p_222660_.getValue(FACING);
-        double d0 = (double)p_222662_.getX() + 0.5;
-        double d1 = (double)p_222662_.getY() + 0.7;
-        double d2 = (double)p_222662_.getZ() + 0.5;
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        Direction direction = BS.getValue(FACING);
+        double d0 = (double) BP.getX() + 0.5;
+        double d1 = (double) BP.getY() + 0.7;
+        double d2 = (double) BP.getZ() + 0.5;
         double d3 = 0.22;
         double d4 = 0.27;
         Direction direction1 = direction.getOpposite();
-        p_222661_.addParticle(
+        L.addParticle(
             ParticleTypes.SMOKE, d0 + 0.27 * (double)direction1.getStepX(), d1 + 0.22, d2 + 0.27 * (double)direction1.getStepZ(), 0.0, 0.0, 0.0
         );
-        p_222661_.addParticle(this.flameParticle, d0 + 0.27 * (double)direction1.getStepX(), d1 + 0.22, d2 + 0.27 * (double)direction1.getStepZ(), 0.0, 0.0, 0.0);
+        L.addParticle(this.flameParticle, d0 + 0.27 * (double)direction1.getStepX(), d1 + 0.22, d2 + 0.27 * (double)direction1.getStepZ(), 0.0, 0.0, 0.0);
     }
 
     @Override

@@ -201,10 +201,10 @@ public class BeehiveBlock extends BaseEntityBlock {
     }
 
     @Override
-    public void animateTick(BlockState p_220773_, Level p_220774_, BlockPos p_220775_, RandomSource p_220776_) {
-        if (p_220773_.getValue(HONEY_LEVEL) >= 5) {
-            for (int i = 0; i < p_220776_.nextInt(1) + 1; i++) {
-                this.trySpawnDripParticles(p_220774_, p_220775_, p_220773_);
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        if (BS.getValue(HONEY_LEVEL) >= 5) {
+            for (int i = 0; i < RS.nextInt(1) + 1; i++) {
+                this.trySpawnDripParticles(L, BP, BS);
             }
         }
     }

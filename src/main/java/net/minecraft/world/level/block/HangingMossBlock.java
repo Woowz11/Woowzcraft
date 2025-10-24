@@ -43,14 +43,14 @@ public class HangingMossBlock extends Block implements BonemealableBlock {
     }
 
     @Override
-    public void animateTick(BlockState p_362034_, Level p_368572_, BlockPos p_366897_, RandomSource p_361415_) {
-        if (p_361415_.nextInt(500) == 0) {
-            BlockState blockstate = p_368572_.getBlockState(p_366897_.above());
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        if (RS.nextInt(500) == 0) {
+            BlockState blockstate = L.getBlockState(BP.above());
             if (blockstate.is(BlockTags.PALE_OAK_LOGS) || blockstate.is(Blocks.PALE_OAK_LEAVES)) {
-                p_368572_.playLocalSound(
-                    (double)p_366897_.getX(),
-                    (double)p_366897_.getY(),
-                    (double)p_366897_.getZ(),
+                L.playLocalSound(
+                    (double) BP.getX(),
+                    (double) BP.getY(),
+                    (double) BP.getZ(),
                     SoundEvents.PALE_HANGING_MOSS_IDLE,
                     SoundSource.BLOCKS,
                     1.0F,

@@ -100,11 +100,11 @@ public class EndPortalBlock extends BaseEntityBlock implements Portal {
     }
 
     @Override
-    public void animateTick(BlockState p_221102_, Level p_221103_, BlockPos p_221104_, RandomSource p_221105_) {
-        double d0 = (double)p_221104_.getX() + p_221105_.nextDouble();
-        double d1 = (double)p_221104_.getY() + 0.8;
-        double d2 = (double)p_221104_.getZ() + p_221105_.nextDouble();
-        p_221103_.addParticle(ParticleTypes.SMOKE, d0, d1, d2, 0.0, 0.0, 0.0);
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        double d0 = (double) BP.getX() + RS.nextDouble();
+        double d1 = (double) BP.getY() + 0.8;
+        double d2 = (double) BP.getZ() + RS.nextDouble();
+        L.addParticle(ParticleTypes.SMOKE, d0, d1, d2, 0.0, 0.0, 0.0);
     }
 
     @Override

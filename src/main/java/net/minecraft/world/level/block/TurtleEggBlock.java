@@ -52,12 +52,12 @@ public class TurtleEggBlock extends Block {
     }
 
     @Override
-    public void stepOn(Level p_154857_, BlockPos p_154858_, BlockState p_154859_, Entity p_154860_) {
-        if (!p_154860_.isSteppingCarefully()) {
-            this.destroyEgg(p_154857_, p_154859_, p_154858_, p_154860_, 100);
+    public void stepOn(Level L, BlockPos BP, BlockState BS, Entity E) {
+        if (!E.isSteppingCarefully()) {
+            this.destroyEgg(L, BS, BP, E, 100);
         }
 
-        super.stepOn(p_154857_, p_154858_, p_154859_, p_154860_);
+        super.stepOn(L, BP, BS, E);
     }
 
     @Override

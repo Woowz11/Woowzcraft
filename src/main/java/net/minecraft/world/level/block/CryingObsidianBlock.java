@@ -22,21 +22,21 @@ public class CryingObsidianBlock extends Block {
     }
 
     @Override
-    public void animateTick(BlockState p_221055_, Level p_221056_, BlockPos p_221057_, RandomSource p_221058_) {
-        if (p_221058_.nextInt(5) == 0) {
-            Direction direction = Direction.getRandom(p_221058_);
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        if (RS.nextInt(5) == 0) {
+            Direction direction = Direction.getRandom(RS);
             if (direction != Direction.UP) {
-                BlockPos blockpos = p_221057_.relative(direction);
-                BlockState blockstate = p_221056_.getBlockState(blockpos);
-                if (!p_221055_.canOcclude() || !blockstate.isFaceSturdy(p_221056_, blockpos, direction.getOpposite())) {
-                    double d0 = direction.getStepX() == 0 ? p_221058_.nextDouble() : 0.5 + (double)direction.getStepX() * 0.6;
-                    double d1 = direction.getStepY() == 0 ? p_221058_.nextDouble() : 0.5 + (double)direction.getStepY() * 0.6;
-                    double d2 = direction.getStepZ() == 0 ? p_221058_.nextDouble() : 0.5 + (double)direction.getStepZ() * 0.6;
-                    p_221056_.addParticle(
+                BlockPos blockpos = BP.relative(direction);
+                BlockState blockstate = L.getBlockState(blockpos);
+                if (!BS.canOcclude() || !blockstate.isFaceSturdy(L, blockpos, direction.getOpposite())) {
+                    double d0 = direction.getStepX() == 0 ? RS.nextDouble() : 0.5 + (double)direction.getStepX() * 0.6;
+                    double d1 = direction.getStepY() == 0 ? RS.nextDouble() : 0.5 + (double)direction.getStepY() * 0.6;
+                    double d2 = direction.getStepZ() == 0 ? RS.nextDouble() : 0.5 + (double)direction.getStepZ() * 0.6;
+                    L.addParticle(
                         ParticleTypes.DRIPPING_OBSIDIAN_TEAR,
-                        (double)p_221057_.getX() + d0,
-                        (double)p_221057_.getY() + d1,
-                        (double)p_221057_.getZ() + d2,
+                        (double) BP.getX() + d0,
+                        (double) BP.getY() + d1,
+                        (double) BP.getZ() + d2,
                         0.0,
                         0.0,
                         0.0

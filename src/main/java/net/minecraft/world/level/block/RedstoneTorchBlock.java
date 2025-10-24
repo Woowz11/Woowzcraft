@@ -109,12 +109,12 @@ public class RedstoneTorchBlock extends BaseTorchBlock {
     }
 
     @Override
-    public void animateTick(BlockState p_221954_, Level p_221955_, BlockPos p_221956_, RandomSource p_221957_) {
-        if (p_221954_.getValue(LIT)) {
-            double d0 = (double)p_221956_.getX() + 0.5 + (p_221957_.nextDouble() - 0.5) * 0.2;
-            double d1 = (double)p_221956_.getY() + 0.7 + (p_221957_.nextDouble() - 0.5) * 0.2;
-            double d2 = (double)p_221956_.getZ() + 0.5 + (p_221957_.nextDouble() - 0.5) * 0.2;
-            p_221955_.addParticle(DustParticleOptions.REDSTONE, d0, d1, d2, 0.0, 0.0, 0.0);
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        if (BS.getValue(LIT)) {
+            double d0 = (double) BP.getX() + 0.5 + (RS.nextDouble() - 0.5) * 0.2;
+            double d1 = (double) BP.getY() + 0.7 + (RS.nextDouble() - 0.5) * 0.2;
+            double d2 = (double) BP.getZ() + 0.5 + (RS.nextDouble() - 0.5) * 0.2;
+            L.addParticle(DustParticleOptions.REDSTONE, d0, d1, d2, 0.0, 0.0, 0.0);
         }
     }
 

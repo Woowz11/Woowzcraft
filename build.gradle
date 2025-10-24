@@ -39,11 +39,14 @@ ext {
 }
 
 repositories {
+    mavenLocal()
     mavenCentral()
 }
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*'])
+
+    implementation "woowz.lib:WoowzLib:+"
 }
 
 jar {

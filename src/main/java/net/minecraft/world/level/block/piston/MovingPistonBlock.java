@@ -78,11 +78,11 @@ public class MovingPistonBlock extends BaseEntityBlock {
     }
 
     @Override
-    public void destroy(LevelAccessor p_60061_, BlockPos p_60062_, BlockState p_60063_) {
-        BlockPos blockpos = p_60062_.relative(p_60063_.getValue(FACING).getOpposite());
-        BlockState blockstate = p_60061_.getBlockState(blockpos);
+    public void destroy(LevelAccessor LA, BlockPos BP, BlockState BS) {
+        BlockPos blockpos = BP.relative(BS.getValue(FACING).getOpposite());
+        BlockState blockstate = LA.getBlockState(blockpos);
         if (blockstate.getBlock() instanceof PistonBaseBlock && blockstate.getValue(PistonBaseBlock.EXTENDED)) {
-            p_60061_.removeBlock(blockpos, false);
+            LA.removeBlock(blockpos, false);
         }
     }
 

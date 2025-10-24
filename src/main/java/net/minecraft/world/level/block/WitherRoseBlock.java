@@ -50,19 +50,19 @@ public class WitherRoseBlock extends FlowerBlock {
     }
 
     @Override
-    public void animateTick(BlockState p_222687_, Level p_222688_, BlockPos p_222689_, RandomSource p_222690_) {
-        VoxelShape voxelshape = this.getShape(p_222687_, p_222688_, p_222689_, CollisionContext.empty());
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        VoxelShape voxelshape = this.getShape(BS, L, BP, CollisionContext.empty());
         Vec3 vec3 = voxelshape.bounds().getCenter();
-        double d0 = (double)p_222689_.getX() + vec3.x;
-        double d1 = (double)p_222689_.getZ() + vec3.z;
+        double d0 = (double) BP.getX() + vec3.x;
+        double d1 = (double) BP.getZ() + vec3.z;
 
         for (int i = 0; i < 3; i++) {
-            if (p_222690_.nextBoolean()) {
-                p_222688_.addParticle(
+            if (RS.nextBoolean()) {
+                L.addParticle(
                     ParticleTypes.SMOKE,
-                    d0 + p_222690_.nextDouble() / 5.0,
-                    (double)p_222689_.getY() + (0.5 - p_222690_.nextDouble()),
-                    d1 + p_222690_.nextDouble() / 5.0,
+                    d0 + RS.nextDouble() / 5.0,
+                    (double) BP.getY() + (0.5 - RS.nextDouble()),
+                    d1 + RS.nextDouble() / 5.0,
                     0.0,
                     0.0,
                     0.0

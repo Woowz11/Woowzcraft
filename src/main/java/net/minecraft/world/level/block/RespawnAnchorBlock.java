@@ -181,17 +181,17 @@ public class RespawnAnchorBlock extends Block {
     }
 
     @Override
-    public void animateTick(BlockState p_221969_, Level p_221970_, BlockPos p_221971_, RandomSource p_221972_) {
-        if (p_221969_.getValue(CHARGE) != 0) {
-            if (p_221972_.nextInt(100) == 0) {
-                p_221970_.playLocalSound(p_221971_, SoundEvents.RESPAWN_ANCHOR_AMBIENT, SoundSource.BLOCKS, 1.0F, 1.0F, false);
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        if (BS.getValue(CHARGE) != 0) {
+            if (RS.nextInt(100) == 0) {
+                L.playLocalSound(BP, SoundEvents.RESPAWN_ANCHOR_AMBIENT, SoundSource.BLOCKS, 1.0F, 1.0F, false);
             }
 
-            double d0 = (double)p_221971_.getX() + 0.5 + (0.5 - p_221972_.nextDouble());
-            double d1 = (double)p_221971_.getY() + 1.0;
-            double d2 = (double)p_221971_.getZ() + 0.5 + (0.5 - p_221972_.nextDouble());
-            double d3 = (double)p_221972_.nextFloat() * 0.04;
-            p_221970_.addParticle(ParticleTypes.REVERSE_PORTAL, d0, d1, d2, 0.0, d3, 0.0);
+            double d0 = (double) BP.getX() + 0.5 + (0.5 - RS.nextDouble());
+            double d1 = (double) BP.getY() + 1.0;
+            double d2 = (double) BP.getZ() + 0.5 + (0.5 - RS.nextDouble());
+            double d3 = (double) RS.nextFloat() * 0.04;
+            L.addParticle(ParticleTypes.REVERSE_PORTAL, d0, d1, d2, 0.0, d3, 0.0);
         }
     }
 

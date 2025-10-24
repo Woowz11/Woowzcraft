@@ -101,17 +101,17 @@ public class SculkSensorBlock extends BaseEntityBlock implements SimpleWaterlogg
     }
 
     @Override
-    public void stepOn(Level p_222132_, BlockPos p_222133_, BlockState p_222134_, Entity p_222135_) {
-        if (!p_222132_.isClientSide()
-            && canActivate(p_222134_)
-            && p_222135_.getType() != EntityType.WARDEN
-            && p_222132_.getBlockEntity(p_222133_) instanceof SculkSensorBlockEntity sculksensorblockentity
-            && p_222132_ instanceof ServerLevel serverlevel
-            && sculksensorblockentity.getVibrationUser().canReceiveVibration(serverlevel, p_222133_, GameEvent.STEP, GameEvent.Context.of(p_222134_))) {
-            sculksensorblockentity.getListener().forceScheduleVibration(serverlevel, GameEvent.STEP, GameEvent.Context.of(p_222135_), p_222135_.position());
+    public void stepOn(Level L, BlockPos BP, BlockState BS, Entity E) {
+        if (!L.isClientSide()
+            && canActivate(BS)
+            && E.getType() != EntityType.WARDEN
+            && L.getBlockEntity(BP) instanceof SculkSensorBlockEntity sculksensorblockentity
+            && L instanceof ServerLevel serverlevel
+            && sculksensorblockentity.getVibrationUser().canReceiveVibration(serverlevel, BP, GameEvent.STEP, GameEvent.Context.of(BS))) {
+            sculksensorblockentity.getListener().forceScheduleVibration(serverlevel, GameEvent.STEP, GameEvent.Context.of(E), E.position());
         }
 
-        super.stepOn(p_222132_, p_222133_, p_222134_, p_222135_);
+        super.stepOn(L, BP, BS, E);
     }
 
     @Override
@@ -247,19 +247,19 @@ public class SculkSensorBlock extends BaseEntityBlock implements SimpleWaterlogg
     }
 
     @Override
-    public void animateTick(BlockState p_222148_, Level p_222149_, BlockPos p_222150_, RandomSource p_222151_) {
-        if (getPhase(p_222148_) == SculkSensorPhase.ACTIVE) {
-            Direction direction = Direction.getRandom(p_222151_);
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        if (getPhase(BS) == SculkSensorPhase.ACTIVE) {
+            Direction direction = Direction.getRandom(RS);
             if (direction != Direction.UP && direction != Direction.DOWN) {
-                double d0 = (double)p_222150_.getX()
+                double d0 = (double) BP.getX()
                     + 0.5
-                    + (direction.getStepX() == 0 ? 0.5 - p_222151_.nextDouble() : (double)direction.getStepX() * 0.6);
-                double d1 = (double)p_222150_.getY() + 0.25;
-                double d2 = (double)p_222150_.getZ()
+                    + (direction.getStepX() == 0 ? 0.5 - RS.nextDouble() : (double)direction.getStepX() * 0.6);
+                double d1 = (double) BP.getY() + 0.25;
+                double d2 = (double) BP.getZ()
                     + 0.5
-                    + (direction.getStepZ() == 0 ? 0.5 - p_222151_.nextDouble() : (double)direction.getStepZ() * 0.6);
-                double d3 = (double)p_222151_.nextFloat() * 0.04;
-                p_222149_.addParticle(DustColorTransitionOptions.SCULK_TO_REDSTONE, d0, d1, d2, 0.0, d3, 0.0);
+                    + (direction.getStepZ() == 0 ? 0.5 - RS.nextDouble() : (double)direction.getStepZ() * 0.6);
+                double d3 = (double) RS.nextFloat() * 0.04;
+                L.addParticle(DustColorTransitionOptions.SCULK_TO_REDSTONE, d0, d1, d2, 0.0, d3, 0.0);
             }
         }
     }

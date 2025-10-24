@@ -47,28 +47,28 @@ public class EndGatewayBlock extends BaseEntityBlock implements Portal {
     }
 
     @Override
-    public void animateTick(BlockState p_221097_, Level p_221098_, BlockPos p_221099_, RandomSource p_221100_) {
-        BlockEntity blockentity = p_221098_.getBlockEntity(p_221099_);
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        BlockEntity blockentity = L.getBlockEntity(BP);
         if (blockentity instanceof TheEndGatewayBlockEntity) {
             int i = ((TheEndGatewayBlockEntity)blockentity).getParticleAmount();
 
             for (int j = 0; j < i; j++) {
-                double d0 = (double)p_221099_.getX() + p_221100_.nextDouble();
-                double d1 = (double)p_221099_.getY() + p_221100_.nextDouble();
-                double d2 = (double)p_221099_.getZ() + p_221100_.nextDouble();
-                double d3 = (p_221100_.nextDouble() - 0.5) * 0.5;
-                double d4 = (p_221100_.nextDouble() - 0.5) * 0.5;
-                double d5 = (p_221100_.nextDouble() - 0.5) * 0.5;
-                int k = p_221100_.nextInt(2) * 2 - 1;
-                if (p_221100_.nextBoolean()) {
-                    d2 = (double)p_221099_.getZ() + 0.5 + 0.25 * (double)k;
-                    d5 = (double)(p_221100_.nextFloat() * 2.0F * (float)k);
+                double d0 = (double) BP.getX() + RS.nextDouble();
+                double d1 = (double) BP.getY() + RS.nextDouble();
+                double d2 = (double) BP.getZ() + RS.nextDouble();
+                double d3 = (RS.nextDouble() - 0.5) * 0.5;
+                double d4 = (RS.nextDouble() - 0.5) * 0.5;
+                double d5 = (RS.nextDouble() - 0.5) * 0.5;
+                int k = RS.nextInt(2) * 2 - 1;
+                if (RS.nextBoolean()) {
+                    d2 = (double) BP.getZ() + 0.5 + 0.25 * (double)k;
+                    d5 = (double)(RS.nextFloat() * 2.0F * (float)k);
                 } else {
-                    d0 = (double)p_221099_.getX() + 0.5 + 0.25 * (double)k;
-                    d3 = (double)(p_221100_.nextFloat() * 2.0F * (float)k);
+                    d0 = (double) BP.getX() + 0.5 + 0.25 * (double)k;
+                    d3 = (double)(RS.nextFloat() * 2.0F * (float)k);
                 }
 
-                p_221098_.addParticle(ParticleTypes.PORTAL, d0, d1, d2, d3, d4, d5);
+                L.addParticle(ParticleTypes.PORTAL, d0, d1, d2, d3, d4, d5);
             }
         }
     }

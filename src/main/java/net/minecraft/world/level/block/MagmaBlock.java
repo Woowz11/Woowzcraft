@@ -27,12 +27,12 @@ public class MagmaBlock extends Block {
     }
 
     @Override
-    public void stepOn(Level p_153777_, BlockPos p_153778_, BlockState p_153779_, Entity p_153780_) {
-        if (!p_153780_.isSteppingCarefully() && p_153780_ instanceof LivingEntity) {
-            p_153780_.hurt(p_153777_.damageSources().hotFloor(), 1.0F);
+    public void stepOn(Level L, BlockPos BP, BlockState BS, Entity E) {
+        if (!E.isSteppingCarefully() && E instanceof LivingEntity) {
+            E.hurt(L.damageSources().hotFloor(), 1.0F);
         }
 
-        super.stepOn(p_153777_, p_153778_, p_153779_, p_153780_);
+        super.stepOn(L, BP, BS, E);
     }
 
     @Override

@@ -130,31 +130,31 @@ public class BubbleColumnBlock extends Block implements BucketPickup {
     }
 
     @Override
-    public void animateTick(BlockState p_220893_, Level p_220894_, BlockPos p_220895_, RandomSource p_220896_) {
-        double d0 = (double)p_220895_.getX();
-        double d1 = (double)p_220895_.getY();
-        double d2 = (double)p_220895_.getZ();
-        if (p_220893_.getValue(DRAG_DOWN)) {
-            p_220894_.addAlwaysVisibleParticle(ParticleTypes.CURRENT_DOWN, d0 + 0.5, d1 + 0.8, d2, 0.0, 0.0, 0.0);
-            if (p_220896_.nextInt(200) == 0) {
-                p_220894_.playLocalSound(
-                    d0, d1, d2, SoundEvents.BUBBLE_COLUMN_WHIRLPOOL_AMBIENT, SoundSource.BLOCKS, 0.2F + p_220896_.nextFloat() * 0.2F, 0.9F + p_220896_.nextFloat() * 0.15F, false
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        double d0 = (double) BP.getX();
+        double d1 = (double) BP.getY();
+        double d2 = (double) BP.getZ();
+        if (BS.getValue(DRAG_DOWN)) {
+            L.addAlwaysVisibleParticle(ParticleTypes.CURRENT_DOWN, d0 + 0.5, d1 + 0.8, d2, 0.0, 0.0, 0.0);
+            if (RS.nextInt(200) == 0) {
+                L.playLocalSound(
+                    d0, d1, d2, SoundEvents.BUBBLE_COLUMN_WHIRLPOOL_AMBIENT, SoundSource.BLOCKS, 0.2F + RS.nextFloat() * 0.2F, 0.9F + RS.nextFloat() * 0.15F, false
                 );
             }
         } else {
-            p_220894_.addAlwaysVisibleParticle(ParticleTypes.BUBBLE_COLUMN_UP, d0 + 0.5, d1, d2 + 0.5, 0.0, 0.04, 0.0);
-            p_220894_.addAlwaysVisibleParticle(
+            L.addAlwaysVisibleParticle(ParticleTypes.BUBBLE_COLUMN_UP, d0 + 0.5, d1, d2 + 0.5, 0.0, 0.04, 0.0);
+            L.addAlwaysVisibleParticle(
                 ParticleTypes.BUBBLE_COLUMN_UP,
-                d0 + (double)p_220896_.nextFloat(),
-                d1 + (double)p_220896_.nextFloat(),
-                d2 + (double)p_220896_.nextFloat(),
+                d0 + (double) RS.nextFloat(),
+                d1 + (double) RS.nextFloat(),
+                d2 + (double) RS.nextFloat(),
                 0.0,
                 0.04,
                 0.0
             );
-            if (p_220896_.nextInt(200) == 0) {
-                p_220894_.playLocalSound(
-                    d0, d1, d2, SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.BLOCKS, 0.2F + p_220896_.nextFloat() * 0.2F, 0.9F + p_220896_.nextFloat() * 0.15F, false
+            if (RS.nextInt(200) == 0) {
+                L.playLocalSound(
+                    d0, d1, d2, SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.BLOCKS, 0.2F + RS.nextFloat() * 0.2F, 0.9F + RS.nextFloat() * 0.15F, false
                 );
             }
         }

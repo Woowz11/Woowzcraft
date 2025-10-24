@@ -158,13 +158,13 @@ public class PointedDripstoneBlock extends Block implements Fallable, SimpleWate
     }
 
     @Override
-    public void animateTick(BlockState p_221870_, Level p_221871_, BlockPos p_221872_, RandomSource p_221873_) {
-        if (canDrip(p_221870_)) {
-            float f = p_221873_.nextFloat();
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        if (canDrip(BS)) {
+            float f = RS.nextFloat();
             if (!(f > 0.12F)) {
-                getFluidAboveStalactite(p_221871_, p_221872_, p_221870_)
+                getFluidAboveStalactite(L, BP, BS)
                     .filter(p_221848_ -> f < 0.02F || canFillCauldron(p_221848_.fluid))
-                    .ifPresent(p_221881_ -> spawnDripParticle(p_221871_, p_221872_, p_221870_, p_221881_.fluid));
+                    .ifPresent(p_221881_ -> spawnDripParticle(L, BP, BS, p_221881_.fluid));
             }
         }
     }

@@ -49,14 +49,14 @@ public class EyeblossomBlock extends FlowerBlock {
     }
 
     @Override
-    public void animateTick(BlockState p_378124_, Level p_378091_, BlockPos p_377687_, RandomSource p_377934_) {
-        if (this.type.emitSounds() && p_377934_.nextInt(700) == 0) {
-            BlockState blockstate = p_378091_.getBlockState(p_377687_.below());
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        if (this.type.emitSounds() && RS.nextInt(700) == 0) {
+            BlockState blockstate = L.getBlockState(BP.below());
             if (blockstate.is(Blocks.PALE_MOSS_BLOCK)) {
-                p_378091_.playLocalSound(
-                    (double)p_377687_.getX(),
-                    (double)p_377687_.getY(),
-                    (double)p_377687_.getZ(),
+                L.playLocalSound(
+                    (double) BP.getX(),
+                    (double) BP.getY(),
+                    (double) BP.getZ(),
                     SoundEvents.EYEBLOSSOM_IDLE,
                     SoundSource.BLOCKS,
                     1.0F,

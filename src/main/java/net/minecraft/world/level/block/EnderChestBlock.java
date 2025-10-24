@@ -110,17 +110,17 @@ public class EnderChestBlock extends AbstractChestBlock<EnderChestBlockEntity> i
     }
 
     @Override
-    public void animateTick(BlockState p_221117_, Level p_221118_, BlockPos p_221119_, RandomSource p_221120_) {
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
         for (int i = 0; i < 3; i++) {
-            int j = p_221120_.nextInt(2) * 2 - 1;
-            int k = p_221120_.nextInt(2) * 2 - 1;
-            double d0 = (double)p_221119_.getX() + 0.5 + 0.25 * (double)j;
-            double d1 = (double)((float)p_221119_.getY() + p_221120_.nextFloat());
-            double d2 = (double)p_221119_.getZ() + 0.5 + 0.25 * (double)k;
-            double d3 = (double)(p_221120_.nextFloat() * (float)j);
-            double d4 = ((double)p_221120_.nextFloat() - 0.5) * 0.125;
-            double d5 = (double)(p_221120_.nextFloat() * (float)k);
-            p_221118_.addParticle(ParticleTypes.PORTAL, d0, d1, d2, d3, d4, d5);
+            int j = RS.nextInt(2) * 2 - 1;
+            int k = RS.nextInt(2) * 2 - 1;
+            double d0 = (double) BP.getX() + 0.5 + 0.25 * (double)j;
+            double d1 = (double)((float) BP.getY() + RS.nextFloat());
+            double d2 = (double) BP.getZ() + 0.5 + 0.25 * (double)k;
+            double d3 = (double)(RS.nextFloat() * (float)j);
+            double d4 = ((double) RS.nextFloat() - 0.5) * 0.125;
+            double d5 = (double)(RS.nextFloat() * (float)k);
+            L.addParticle(ParticleTypes.PORTAL, d0, d1, d2, d3, d4, d5);
         }
     }
 

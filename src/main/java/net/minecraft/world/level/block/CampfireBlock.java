@@ -175,31 +175,31 @@ public class CampfireBlock extends BaseEntityBlock implements SimpleWaterloggedB
     }
 
     @Override
-    public void animateTick(BlockState p_220918_, Level p_220919_, BlockPos p_220920_, RandomSource p_220921_) {
-        if (p_220918_.getValue(LIT)) {
-            if (p_220921_.nextInt(10) == 0) {
-                p_220919_.playLocalSound(
-                    (double)p_220920_.getX() + 0.5,
-                    (double)p_220920_.getY() + 0.5,
-                    (double)p_220920_.getZ() + 0.5,
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        if (BS.getValue(LIT)) {
+            if (RS.nextInt(10) == 0) {
+                L.playLocalSound(
+                    (double) BP.getX() + 0.5,
+                    (double) BP.getY() + 0.5,
+                    (double) BP.getZ() + 0.5,
                     SoundEvents.CAMPFIRE_CRACKLE,
                     SoundSource.BLOCKS,
-                    0.5F + p_220921_.nextFloat(),
-                    p_220921_.nextFloat() * 0.7F + 0.6F,
+                    0.5F + RS.nextFloat(),
+                    RS.nextFloat() * 0.7F + 0.6F,
                     false
                 );
             }
 
-            if (this.spawnParticles && p_220921_.nextInt(5) == 0) {
-                for (int i = 0; i < p_220921_.nextInt(1) + 1; i++) {
-                    p_220919_.addParticle(
+            if (this.spawnParticles && RS.nextInt(5) == 0) {
+                for (int i = 0; i < RS.nextInt(1) + 1; i++) {
+                    L.addParticle(
                         ParticleTypes.LAVA,
-                        (double)p_220920_.getX() + 0.5,
-                        (double)p_220920_.getY() + 0.5,
-                        (double)p_220920_.getZ() + 0.5,
-                        (double)(p_220921_.nextFloat() / 2.0F),
+                        (double) BP.getX() + 0.5,
+                        (double) BP.getY() + 0.5,
+                        (double) BP.getZ() + 0.5,
+                        (double)(RS.nextFloat() / 2.0F),
                         5.0E-5,
-                        (double)(p_220921_.nextFloat() / 2.0F)
+                        (double)(RS.nextFloat() / 2.0F)
                     );
                 }
             }

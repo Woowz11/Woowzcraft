@@ -20,8 +20,8 @@ public class ARGB {
         return p_367010_ & 0xFF;
     }
 
-    public static int color(int p_365053_, int p_365624_, int p_367179_, int p_364375_) {
-        return p_365053_ << 24 | p_365624_ << 16 | p_367179_ << 8 | p_364375_;
+    public static int color(int A, int R, int G, int B) {
+        return A << 24 | R << 16 | G << 8 | B;
     }
 
     public static int color(int p_368038_, int p_364189_, int p_366166_) {

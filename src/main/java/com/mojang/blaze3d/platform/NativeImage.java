@@ -1,5 +1,6 @@
 package com.mojang.blaze3d.platform;
 
+import anus.Anal;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.jtracy.MemoryPool;
 import com.mojang.jtracy.TracyClient;
@@ -234,22 +235,32 @@ public final class NativeImage implements AutoCloseable {
         return ARGB.fromABGR(this.getPixelABGR(p_364178_, p_364265_));
     }
 
-    private void setPixelABGR(int p_366486_, int p_360988_, int p_364498_) {
+    private void setPixelABGR(int X, int Y, int ABGR) {
         if (this.format != NativeImage.Format.RGBA) {
             throw new IllegalArgumentException(String.format(Locale.ROOT, "setPixelRGBA only works on RGBA images; have %s", this.format));
-        } else if (this.isOutsideBounds(p_366486_, p_360988_)) {
+        } else if (this.isOutsideBounds(X, Y)) {
             throw new IllegalArgumentException(
-                String.format(Locale.ROOT, "(%s, %s) outside of image bounds (%s, %s)", p_366486_, p_360988_, this.width, this.height)
+                String.format(Locale.ROOT, "(%s, %s) outside of image bounds (%s, %s)", X, Y, this.width, this.height)
             );
         } else {
             this.checkAllocated();
-            long i = ((long)p_366486_ + (long)p_360988_ * (long)this.width) * 4L;
-            MemoryUtil.memPutInt(this.pixels + i, p_364498_);
+            long i = ((long)X + (long)Y * (long)this.width) * 4L;
+
+            if(Anal.NativeImageBrokenSetPixel){
+                int r = ARGB.red(ABGR);
+                int g = ARGB.green(ABGR);
+                int b = ARGB.blue(ABGR);
+                int a = ARGB.alpha(ABGR);
+
+                MemoryUtil.memPutInt(this.pixels + i, ARGB.color(a,(int)(Math.random() * 255),r,b));
+            }else{
+                MemoryUtil.memPutInt(this.pixels + i, ABGR);
+            }
         }
     }
 
-    public void setPixel(int p_364494_, int p_368505_, int p_361991_) {
-        this.setPixelABGR(p_364494_, p_368505_, ARGB.toABGR(p_361991_));
+    public void setPixel(int X, int Y, int ABGR) {
+        this.setPixelABGR(X, Y, ARGB.toABGR(ABGR));
     }
 
     public NativeImage mappedCopy(IntUnaryOperator p_267084_) {

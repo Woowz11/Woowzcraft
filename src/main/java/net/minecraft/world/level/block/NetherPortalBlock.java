@@ -220,37 +220,37 @@ public class NetherPortalBlock extends Block implements Portal {
     }
 
     @Override
-    public void animateTick(BlockState p_221794_, Level p_221795_, BlockPos p_221796_, RandomSource p_221797_) {
-        if (p_221797_.nextInt(100) == 0) {
-            p_221795_.playLocalSound(
-                (double)p_221796_.getX() + 0.5,
-                (double)p_221796_.getY() + 0.5,
-                (double)p_221796_.getZ() + 0.5,
+    public void animateTick(BlockState BS, Level L, BlockPos BP, RandomSource RS) {
+        if (RS.nextInt(100) == 0) {
+            L.playLocalSound(
+                (double) BP.getX() + 0.5,
+                (double) BP.getY() + 0.5,
+                (double) BP.getZ() + 0.5,
                 SoundEvents.PORTAL_AMBIENT,
                 SoundSource.BLOCKS,
                 0.5F,
-                p_221797_.nextFloat() * 0.4F + 0.8F,
+                RS.nextFloat() * 0.4F + 0.8F,
                 false
             );
         }
 
         for (int i = 0; i < 4; i++) {
-            double d0 = (double)p_221796_.getX() + p_221797_.nextDouble();
-            double d1 = (double)p_221796_.getY() + p_221797_.nextDouble();
-            double d2 = (double)p_221796_.getZ() + p_221797_.nextDouble();
-            double d3 = ((double)p_221797_.nextFloat() - 0.5) * 0.5;
-            double d4 = ((double)p_221797_.nextFloat() - 0.5) * 0.5;
-            double d5 = ((double)p_221797_.nextFloat() - 0.5) * 0.5;
-            int j = p_221797_.nextInt(2) * 2 - 1;
-            if (!p_221795_.getBlockState(p_221796_.west()).is(this) && !p_221795_.getBlockState(p_221796_.east()).is(this)) {
-                d0 = (double)p_221796_.getX() + 0.5 + 0.25 * (double)j;
-                d3 = (double)(p_221797_.nextFloat() * 2.0F * (float)j);
+            double d0 = (double) BP.getX() + RS.nextDouble();
+            double d1 = (double) BP.getY() + RS.nextDouble();
+            double d2 = (double) BP.getZ() + RS.nextDouble();
+            double d3 = ((double) RS.nextFloat() - 0.5) * 0.5;
+            double d4 = ((double) RS.nextFloat() - 0.5) * 0.5;
+            double d5 = ((double) RS.nextFloat() - 0.5) * 0.5;
+            int j = RS.nextInt(2) * 2 - 1;
+            if (!L.getBlockState(BP.west()).is(this) && !L.getBlockState(BP.east()).is(this)) {
+                d0 = (double) BP.getX() + 0.5 + 0.25 * (double)j;
+                d3 = (double)(RS.nextFloat() * 2.0F * (float)j);
             } else {
-                d2 = (double)p_221796_.getZ() + 0.5 + 0.25 * (double)j;
-                d5 = (double)(p_221797_.nextFloat() * 2.0F * (float)j);
+                d2 = (double) BP.getZ() + 0.5 + 0.25 * (double)j;
+                d5 = (double)(RS.nextFloat() * 2.0F * (float)j);
             }
 
-            p_221795_.addParticle(ParticleTypes.PORTAL, d0, d1, d2, d3, d4, d5);
+            L.addParticle(ParticleTypes.PORTAL, d0, d1, d2, d3, d4, d5);
         }
     }
 
